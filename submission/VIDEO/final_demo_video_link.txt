@@ -13,5 +13,6 @@ Prepared Guide Ready For Recording:
   - docs/TRACKGUARD_WALKTHROUGH_GUIDE.html (7-minute phone- & laptop-ready script + visuals)
   - docs/walkthrough_script.md
 
-FINAL RECORDED VIDEO URL:
-PENDING - Replace this line with your unlisted YouTube / shareable video URL after recording.
+FINAL RECORDED VIDEO URL: https://youtu.be/TEbMvZ89h3c
+VIDEO TITLE: TrackGuard AI 2.0 – RSKD Labs CV-2 Demo
+VISIBILITY: Unlisted
