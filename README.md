@@ -115,15 +115,19 @@ Combined `04+11`: `46.36 -> 46.54` HOTA (`+0.18`), `51.66 -> 51.56` IDF1, `54.09
 
 ---
 
-## Three ID-Switch Investigations
+## Three ID-Switch Examples & Honest Failure Analysis
 
-All three documented examples are GT-verified active switches (`gap < 4.0 s`), not post-deletion re-entries ([`evidence/id_switch_summary.md`](evidence/id_switch_summary.md); `1.0` archive in [`results/id_switches/analysis.md`](results/id_switches/analysis.md)):
+All examples are GT-verified against `MOT17Labels` (`IoU >= 0.50`) in [`evidence/id_switch_examples/ID_SWITCH_ANALYSIS.md`](evidence/id_switch_examples/ID_SWITCH_ANALYSIS.md) (before/after frames rendered from real `.txt` outputs at identical frame numbers):
 
-| Case | Sequence & Target | Frames / IDs | Root Cause & Current Fix Status | Evidence |
-|---|---|---|---|---|
-| 1 | `MOT17-04` (`GT 85`, Still, `v2()`) | `F36->F53` (`19 -> 31`) | Crossing dip (`IoU 0.13`) let Stage 1a lock geometrically onto `GT 89` (`IoU 0.89`) without HSV checking; `A6` cuts `04` IDSW `32->29` (diagnostic `v2_video()` re-run still switches on `GT 85`). | [Panel 1](evidence/id_switch_examples/case1_mot17_04_gt85_id19_to_31.png) |
-| 2 | `MOT17-11` (`GT 14`, Moving, `v2()`) | `F314->F338` (`10 -> 24`) | CMC stayed healthy (`180` inliers), but `<0.50` dip behind dark-coat passerby hijacked `ID 10` (`IoU 0.94`); `A6` cuts `11` IDSW `48->31` (`GT 14` still switches in diagnostic `v2_video()` re-run). | [Panel 2](evidence/id_switch_examples/case2_mot17_11_gt14_id10_to_24.png) |
-| 3 | `MOT17-05` (`GT 36`, Moving, `v2_video_baseline()`) | `F305->F311` (`22 -> 24`) | Stage 1a matched neighbor `GT 33` (`IoU 0.82`) before P1 checked `[0.20, 0.50)` (`IoU 0.79`); motivated `A6` in `Candidate E` (`175->144` dev IDSW, though `GT 36` still switches). | [Panel 3](evidence/id_switch_examples/case3_mot17_05_gt36_id22_to_24.png) |
+### Verified `FIXED` Before-and-After Examples (`0` Switches Remaining on Each GT Target)
+
+| # | Sequence & Target | Frames | Baseline Result | Improved Result (`TrackGuard 2.0`) | Evidence Pair |
+|---|---|---|---:|---:|---|
+| 1 | `MOT17-04` (`GT 83`, Still, Held-Out) | `F543` -> `F590` (`1.57 s`) | `1.0 +CMC`: **`ID 5 -> ID 41`** | `2.0 v2()`: **`ID 5 -> ID 5`** (`0` switches via `4.0 s` coast + HSV) | [`gt83_before`](evidence/id_switch_examples/mot17_04_gt83_before.png) / [`gt83_after`](evidence/id_switch_examples/mot17_04_gt83_after.png) |
+| 2 | `MOT17-11` (`GT 33`, Moving, Held-Out) | `F719` -> `F737` (`0.60 s`) | `1.0 +CMC`: **`ID 33 -> ID 31`** (`2` switches) | `2.0 v2()`: **`ID 34 -> ID 34`** (`0` switches via Fast CMC + size freeze) | [`gt33_before`](evidence/id_switch_examples/mot17_11_gt33_before.png) / [`gt33_after`](evidence/id_switch_examples/mot17_11_gt33_after.png) |
+| 3 | `MOT17-05` (`GT 52`, Moving, `YOLOX-Nano`) | `F515` -> `F531` (`1.14 s`) | `Variant A`: **`ID 58 -> ID 69`** | **`Candidate E`**: **`ID 55 -> ID 55`** (`0` switches via `A6` + `NSA < 0.50`) | [`gt52_before`](evidence/id_switch_examples/mot17_05_gt52_before.png) / [`gt52_after`](evidence/id_switch_examples/mot17_05_gt52_after.png) |
+
+**Documented Residual Failure Cases (Not Fixed):** Active Stage-1a crossings with similar dark clothing or sustained foreground shopper occlusions still produce switches (`MOT17-04 GT 85`: **not improved**, `MOT17-11 GT 14`: **reduced `4 -> 2` switches**, `MOT17-05 GT 36`: **not improved** — preserved transparently in [`evidence/id_switch_summary.md`](evidence/id_switch_summary.md) and [`results/id_switches/analysis.md`](results/id_switches/analysis.md)).
 
 ---
 

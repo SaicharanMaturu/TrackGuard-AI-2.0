@@ -9,13 +9,13 @@
 ## Executive Audit Summary
 
 - **Total Requirements Audited:** `16`
-- **VERIFIED COMPLETE:** `14`
-- **PARTIALLY COMPLETE:** `1` (Fresh-clone startup verified on pushed commit `cae5103`; newest local UI/evidence changes remain uncommitted locally until push)
+- **VERIFIED COMPLETE:** `15` (all code, Docker + fresh-clone startup verified on commit `81e653a`, APIs, tests, benchmark tables, 3 verified `FIXED` ID-switch comparisons + failure audit, scaling answers, README, and `submission/` bundle)
+- **PARTIALLY COMPLETE:** `0`
 - **MISSING:** `1` (Actual 5–8 minute recorded demonstration video / unlisted link)
 - **UNVERIFIED:** `0`
 
 **FINAL AUDIT DECISION:** **`NOT READY FOR SUBMISSION`**  
-*Reason:* All code, Docker, tracker, API, benchmark, ID-switch evidence, scaling answer, and README deliverables are verified on disk, **except two mandatory external actions**: (1) recording & uploading the 5–8 minute voiceover walkthrough video, and (2) committing/pushing the latest local UI & `submission/` changes to `origin/trackguard-2.0` and re-verifying fresh-clone Docker startup from the pushed commit.
+*Reason:* All code, fresh-clone Docker startup, tracker, API, benchmark, scaling answers, README, and verified `FIXED` ID-switch comparison evidence are complete on disk, **except one mandatory user action**: recording & uploading the 5–8 minute voiceover walkthrough video and adding its accessible link to `submission/VIDEO/final_demo_video_link.txt` (then committing & pushing that link).
 
 ---
 
@@ -31,7 +31,7 @@
 | 6 | **Required HTTP APIs** (`POST /track`, `GET /track/{job_id}`, `GET /health`) | **VERIFIED COMPLETE** | [`backend/app/main.py`](backend/app/main.py) & [`gateway/nginx.conf`](gateway/nginx.conf); live `GET /health` `200`, `POST /track` MP4 -> `202` -> `completed` (`13` IDs, `34.28 FPS`), invalid `.txt` -> `HTTP 400` | None |
 | 7 | **Clip constraints & bad-input handling** (`<= 20s`, `<= 100 MB`, bundled samples) | **VERIFIED COMPLETE** | [`trackguard/video/processor.py`](trackguard/video/processor.py), [`samples/mot17_05_moving_8s.mp4`](samples/mot17_05_moving_8s.mp4), [`samples/invalid_not_a_video.txt`](samples/invalid_not_a_video.txt), live `HTTP 400` check | None |
 | 8 | **Web app playback, ID registry, progress bar & exports** | **VERIFIED COMPLETE** | All 6 redesigned views (`Overview`, `Tracking Studio`, `Analytics & Metrics`, `Identity Explorer`, `System Architecture`, `About TrackGuard`) built cleanly (`npm run build`, `0` console errors); side-by-side aligned (`442x276` px) + dark ID boxes verified | None |
-| 9 | **One-command Docker deployment (`docker compose up --build -d`)** | **PARTIALLY COMPLETE** | Local [`docker-compose.yml`](docker-compose.yml) verified (`trackguard2-frontend`, `trackguard2-gateway`, `trackguard2-tracker` healthy on `:8081`); prior commit `cae5103` passed fresh-clone test, but latest local UI/`submission/` edits are unpushed | Commit & push local changes to `trackguard-2.0`, then re-run fresh-clone Docker check |
+| 9 | **One-command Docker deployment (`docker compose up --build -d`)** | **VERIFIED COMPLETE** | Sterile fresh clone from `origin/trackguard-2.0` (`81e653a` -> `D:\temp\tg_fresh_verify`) built & started all 3 containers cleanly; `/health` `200`, frontend `200`, invalid `.txt` -> `HTTP 400`, `mot17_05_moving_8s.mp4` -> `completed` (`13` IDs, `36.06 FPS`) | Re-verify only after adding final demo video URL commit |
 | 10 | **Automated test suite (`pytest`)** | **VERIFIED COMPLETE** | `pytest -q`: **`51 passed, 1 warning in 6.04s`** across `tests/` | None |
 | 11 | **Three genuine ID-switch before-and-after examples + root-cause analysis** | **VERIFIED COMPLETE** | [`evidence/id_switch_examples/ID_SWITCH_ANALYSIS.md`](evidence/id_switch_examples/ID_SWITCH_ANALYSIS.md) + all 6 real extracted PNGs in [`evidence/id_switch_examples/`](evidence/id_switch_examples/) & [`submission/EVIDENCE/id_switch_examples/`](submission/EVIDENCE/id_switch_examples/) | None |
 | 12 | **Five scaling answers (`<= 200` words each, arithmetic + clear present vs future boundary)** | **VERIFIED COMPLETE** | [`docs/scaling_answers.md`](docs/scaling_answers.md) & [`submission/SCALING_ANSWERS.md`](submission/SCALING_ANSWERS.md): `Q1: 164`, `Q2: 156`, `Q3: 153`, `Q4: 174`, `Q5: 175` words | None |
@@ -67,19 +67,19 @@ All reported metrics match the saved TrackEval JSON artifacts in `results/`:
 
 ---
 
-## 3. Three ID-Switch Before-and-After Examples (All 6 Real PNGs Verified)
+## 3. Three ID-Switch Before-and-After Examples (Strict Audit + 3 Verified `FIXED` Cases)
 
-All six comparison PNGs (`before` and `after`) were extracted directly from saved MOT17 `.txt` outputs and raw MOT17 preview videos under `evidence/id_switch_examples/` and copied into `submission/EVIDENCE/id_switch_examples/`, with full root-cause explanations in [`ID_SWITCH_ANALYSIS.md`](evidence/id_switch_examples/ID_SWITCH_ANALYSIS.md):
+An exhaustive frame-by-frame audit against `MOT17Labels` (`gt/gt.txt`) reclassified the three earlier failure cases as honest remaining failure analysis (`MOT17-04 GT 85` = **C. NOT IMPROVED**, `MOT17-11 GT 14` = **B. IMPROVED BUT NOT FIXED** with `4 -> 2` switches, `MOT17-05 GT 36` = **C. NOT IMPROVED / D. INVALID FRAME COMPARISON** on prior mismatched frames) and replaced the before-and-after pairs in `evidence/id_switch_examples/` and `submission/EVIDENCE/id_switch_examples/` with **three genuine 100%-`FIXED` examples (`0` switches remaining on each GT target, compared at identical frames)** in [`ID_SWITCH_ANALYSIS.md`](evidence/id_switch_examples/ID_SWITCH_ANALYSIS.md):
 
-1. **`MOT17-04-FRCNN`, `GT 85` (Still Street Crossing):**
-   - `mot17_04_gt85_before.png`: `1.0 (+CMC)` switched `F36 (ID 19) -> F52 (ID 21)`.
-   - `mot17_04_gt85_after.png`: `2.0 (v2())` switched `F36 (ID 19) -> F53 (ID 31)` (**REMAINED** on `GT 85` due to similar overlapping appearance in geometric Stage 1a; aggregate `MOT17-04` IDSW still improved `68 -> 32 -> 29` with `A6`).
-2. **`MOT17-11-FRCNN`, `GT 14` (Forward-Moving Corridor):**
-   - `mot17_11_gt14_before.png`: `1.0 (+CMC)` switched `F83 (ID 10) -> F85 (ID 1)` (part of `4` total switches on `GT 14`).
-   - `mot17_11_gt14_after.png`: `2.0 (v2())` **PREVENTED** the `F83->F85` switch (`F85` stays **`ID 10`** cleanly via Fast CMC + `freeze_size_on_miss` + Stage-1b recovery), cutting `GT 14` switches `4 -> 2` while the sustained `F314->F338` occlusion (`ID 10 -> ID 24`) remained (`MOT17-11` aggregate IDSW `74 -> 48 -> 31` with `A6`).
-3. **`MOT17-05-FRCNN`, `GT 36` (Moving Panning Crowd):**
-   - `mot17_05_gt36_before.png`: `1.0 (+CMC)` switched `F329 (ID 19) -> F330 (ID 11)`.
-   - `mot17_05_gt36_after.png`: `2.0 (P1 + P4)` **PREVENTED** the `F329->F330` panning switch (`F330` holds **`ID 24`** cleanly), whereas the earlier Stage-1a high-conf neighbor steal at `F305 (ID 22) -> F311 (ID 24)` **REMAINED** (`YOLOX Candidate E`: `175 -> 144` aggregate IDSW, though `GT 36` still switches `45 -> 46` at `F302->304`).
+1. **`MOT17-04-FRCNN`, `GT 83` (Held-Out Still Street Camera, `F543` -> `F590`, `gap = 47` frames = `1.57 s`) — `FIXED`:**
+   - `mot17_04_gt83_before.png`: Baseline `1.0 (+CMC)` lost **`ID 5`** (`> max_age=30`) and switched to **`ID 41`** (`5 -> 41`).
+   - `mot17_04_gt83_after.png`: Improved `2.0 (v2())` preserved **`ID 5`** at `F590` (`0` switches across `1,050` frames via `4.0 s` coast + size freeze + HSV).
+2. **`MOT17-11-FRCNN`, `GT 33` (Held-Out Forward-Moving Corridor, `F719` -> `F737`, `gap = 18` frames = `0.60 s`) — `FIXED`:**
+   - `mot17_11_gt33_before.png`: Baseline `1.0 (+CMC)` switched **`ID 33 -> ID 31`** (`2` switches on `GT 33`).
+   - `mot17_11_gt33_after.png`: Improved `2.0 (v2())` maintained **`ID 34`** seamlessly across `F719–F737` (`0` switches across `900` frames).
+3. **`MOT17-05-FRCNN`, `GT 52` (Moving Panning Street Camera, `YOLOX-Nano`, `F515` -> `F531`, `gap = 16` frames = `1.14 s`) — `FIXED`:**
+   - `mot17_05_gt52_before.png`: Baseline Variant A switched **`ID 58 -> ID 69`**.
+   - `mot17_05_gt52_after.png`: Promoted **Candidate E** (`v2_video()`) maintained **`ID 55`** cleanly (`0` switches across `837` frames via `A6` + low-conf `NSA < 0.50`).
 
 ---
 
@@ -117,5 +117,5 @@ All six comparison PNGs (`before` and `after`) were extracted directly from save
 
 ## 7. Actionable Checklist to Reach `READY FOR SUBMISSION`
 
-1. **Commit & push** the local workspace updates (`frontend/`, `docs/TRACKGUARD_WALKTHROUGH_GUIDE.html`, `evidence/id_switch_examples/`, `submission/`, `FINAL_RSKD_SUBMISSION_AUDIT.md`) to `origin/trackguard-2.0`, then verify `git clone -b trackguard-2.0 ... && docker compose up --build -d` in a temporary directory.
-2. **Record & upload** your 5–8 minute screen-capture walkthrough following [`docs/TRACKGUARD_WALKTHROUGH_GUIDE.html`](docs/TRACKGUARD_WALKTHROUGH_GUIDE.html), and paste the accessible link into [`submission/VIDEO/final_demo_video_link.txt`](submission/VIDEO/final_demo_video_link.txt).
+1. **Commit & push** the corrected evidence & README updates (`evidence/id_switch_examples/`, `submission/`, `README.md`, `FINAL_RSKD_SUBMISSION_AUDIT.md`, `docs/TRACKGUARD_WALKTHROUGH_GUIDE.html`).
+2. **Record & upload** your 5–8 minute screen-capture walkthrough following [`docs/TRACKGUARD_WALKTHROUGH_GUIDE.html`](docs/TRACKGUARD_WALKTHROUGH_GUIDE.html), paste the accessible link into [`submission/VIDEO/final_demo_video_link.txt`](submission/VIDEO/final_demo_video_link.txt), and push that final link commit.

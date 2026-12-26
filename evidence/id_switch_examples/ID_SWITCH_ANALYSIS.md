@@ -1,45 +1,41 @@
-# TrackGuard AI 2.0 — Three Ground-Truth Verified ID-Switch Before-and-After Analyses
+# TrackGuard AI 2.0 — ID-Switch Evidence Audit & Before-and-After Analysis
 
-Every frame and trajectory ID below is extracted directly from real TrackEval prediction outputs (`.txt`) matched against official `MOT17Labels` ground-truth boxes (`IoU >= 0.50`) and rendered onto official MOT17 preview frames (`-FRCNN-raw.webm`).
+Every frame, track ID, and IoU measurement below is extracted directly from saved TrackEval prediction files (`.txt`) matched against official `MOT17Labels` ground-truth boxes (`gt/gt.txt`, `IoU >= 0.50`) and rendered onto official MOT17 preview frames (`-FRCNN-raw.webm`).
 
-**Visual legend:** **Yellow outline** = ground-truth bounding box (`gt/gt.txt`); **Green box + white-on-black pill** = preserved or pre-switch track ID; **Orange/Red box + white-on-black pill** = reassigned track ID after a switch; **Gray boxes** = neighboring tracks.
-
----
-
-## Example 1 — `MOT17-04-FRCNN` (Held-Out Still Street Camera, `GT 85`)
-
-- **Before (`mot17_04_gt85_before.png`):** `TrackGuard 1.0 (+CMC)` — `F36 (ID 19) -> F52 (ID 21)`, **gap = 16 frames (`0.53 s`)**.
-- **After (`mot17_04_gt85_after.png`):** `TrackGuard 2.0 (v2())` — `F36 (ID 19) -> F53 (ID 31)`, **gap = 17 frames (`0.57 s`)**.
-- **Outcome Classification:** **REMAINED on `GT 85` (Aggregate Sequence IDSW Reduced `68 -> 32 -> 29`)**.
-
-### What Happened & Technical Root Cause
-1. At `F36`, pedestrian `GT 85` (`[410, 66, 51, 165]`) was tracked by `ID 19` (`IoU = 0.58`), overlapping nearby pedestrian `GT 89` (`IoU(ID 19, GT 89) = 0.52`).
-2. Between `F37` and `F51`, `GT 85` became partially occluded behind `GT 89` while `GT 89` retained clean detections. Because `TrackGuard 1.0` and `2.0 v2()` Stage-1a association uses purely geometric cost (`0.65 IoU + 0.25 dist + 0.10 scale`), active `ID 19` stayed attached to `GT 89` (`IoU = 0.89`).
-3. When `GT 85` regained a strong detection at `F52–F53` (`conf = 0.991`), it spawned a new track (`ID 21` in `1.0`; `ID 31` in `2.0`).
-4. **Effect of Improvement:** Enabling Stage-1a HSV crossing vetoing (`A6`, `stage1a_refuse_thresh = 0.65` in `v2_candidate()`) cuts total `MOT17-04` ID switches from `68` (`1.0`) to `32` (`v2()`) and `29` (`v2_candidate()`), though `GT 85` itself still switches when crossing histograms stay close (`sim >= 0.65`) or under `v2_video()`.
+**Visual legend:** **Yellow outline** = ground-truth bounding box; **Green box + white-on-black pill** = preserved or initial track ID; **Orange/Red box + white-on-black pill** = switched track ID; **Gray boxes** = neighboring active tracks.
 
 ---
 
-## Example 2 — `MOT17-11-FRCNN` (Held-Out Forward-Moving Corridor, `GT 14`)
+## Part 1 — Three Verified `FIXED` Before-and-After Examples (`0` Remaining Switches)
 
-- **Before (`mot17_11_gt14_before.png`):** `TrackGuard 1.0 (+CMC)` — `GT 14` suffered **4 ID switches**: `F83 (ID 10) -> F85 (ID 1)`, `F314 (ID 1) -> F338 (ID 28)`, `F355 (ID 28) -> F356 (ID 19)`, and `F616 (ID 19) -> F633 (ID 36)`.
-- **After (`mot17_11_gt14_after.png`):** `TrackGuard 2.0 (v2())` — **`F83->F85` and `F355->F356` PREVENTED** (`ID 10` held across `F80–F314`); `F314 (ID 10) -> F338 (ID 24)` **REMAINED** under prolonged foreground occlusion (4 -> 2 switches on `GT 14`).
-- **Outcome Classification:** **REDUCED (`4 -> 2` switches on `GT 14`; `F83->F85` PREVENTED; sequence IDSW `74 -> 48 -> 31` with A6)**.
+All three targets below switched identities in the baseline run and stayed **100% switch-free (`0` switches across the entire sequence)** in the improved tracker on the **exact same frame pairs**:
 
-### What Happened & Technical Root Cause
-1. At `F84`, `GT 14` missed one frame during forward camera motion. Under `TrackGuard 1.0 (+CMC)`, geometric prediction/association reassigned `GT 14` at `F85` from `ID 10` to `ID 1`.
-2. In `TrackGuard 2.0 (v2())`, **Fast CMC + `freeze_size_on_miss` + Stage-1b HSV coasting recovery** held `ID 10` cleanly across `F84` (`F85: ID 10`), and also eliminated the `F355->F356` switch.
-3. At `F315–F337`, a dark-clothed shopper occluded `GT 14` for `24` frames (`0.80 s`). Because `GT 14` dropped below `min_det_confidence = 0.50` while active `ID 10` matched the passerby without Stage-1a HSV checking in `v2()`, `GT 14` spawned `ID 24` at `F338` (`A6 = 0.65` cuts total `MOT17-11` IDSW further to `31`, HOTA `45.59 -> 52.93`).
+### Example 1 (`MOT17-04-FRCNN` — Held-Out Still Street Camera, `GT 83`) — **FIXED**
+- **Comparison:** `TrackGuard 1.0 (+CMC)` vs `TrackGuard 2.0 (v2())` ([`results/v2/heldout_1_0_vs_2_0/`](../../results/v2/heldout_1_0_vs_2_0/heldout_1_0_vs_2_0.json))
+- **Frames Compared:** `F543` and `F590` (**gap = 47 frames = `1.57 s`** at `30 FPS`, foreground pedestrian `94x279` px)
+- **Before (`mot17_04_gt83_before.png`):** Baseline `1.0` tracked `GT 83` as **`ID 5`** (`F543`, `IoU = 0.945`), missed `46` frames during occlusion (`F544–F589`, exceeding `max_age = 30`), deleted `ID 5`, and assigned **`ID 41`** on reappearance at `F590` (`IoU = 0.642`) — **ID switch (`5 -> 41`)**.
+- **After (`mot17_04_gt83_after.png`):** Improved `2.0 (v2())` tracked `GT 83` as **`ID 5`** at `F543` (`IoU = 0.945`), kept `ID 5` alive via **`max_lost_seconds = 4.0 s`** and **`freeze_size_on_miss`**, and re-associated **`ID 5`** via Stage-1b HSV recovery at `F590` (`IoU = 0.641`) — **`0` switches across `1,050` frames**.
+
+### Example 2 (`MOT17-11-FRCNN` — Held-Out Forward-Moving Corridor, `GT 33`) — **FIXED**
+- **Comparison:** `TrackGuard 1.0 (+CMC)` vs `TrackGuard 2.0 (v2())` ([`results/v2/heldout_1_0_vs_2_0/`](../../results/v2/heldout_1_0_vs_2_0/heldout_1_0_vs_2_0.json))
+- **Frames Compared:** `F719` and `F737` (**gap = 18 frames = `0.60 s`** at `30 FPS`, pedestrian `135x362 -> 155x441` px)
+- **Before (`mot17_11_gt33_before.png`):** Baseline `1.0 (+CMC)` suffered `2` switches on `GT 33`, losing **`ID 33`** at `F719` (`IoU = 0.920`) and switching to **`ID 31`** at `F737` (`IoU = 0.895`) and later `ID 38` (`F777`) as the forward-moving corridor camera shifted scale and occluders passed.
+- **After (`mot17_11_gt33_after.png`):** Improved `2.0 (v2())` tracked `GT 33` as **`ID 34`** (`F719`, `IoU = 0.918`), bridged the occlusion cleanly with Fast CMC + size freezing, re-acquired at `F736` (`ID 34`, `IoU = 0.840`), and held **`ID 34`** at `F737` (`IoU = 0.841`) — **`0` switches across `900` frames**.
+
+### Example 3 (`MOT17-05-FRCNN` — Moving Panning Street Camera, `GT 52`) — **FIXED**
+- **Comparison:** `YOLOX-Nano` Variant A (`v2_video_baseline`) vs Promoted **Candidate E** (`v2_video()`, `A6 = 0.65` + `NSA < 0.50`) ([`results/v2/phase5c_low_conf_nsa/`](../../results/v2/phase5c_low_conf_nsa/phase5c_comparison.json))
+- **Frames Compared:** `F515` and `F531` (**gap = 16 frames = `1.14 s`** at `14 FPS`, pedestrian `92x321 -> 96x318` px)
+- **Before (`mot17_05_gt52_before.png`):** Baseline Variant A tracked `GT 52` as **`ID 58`** (`F515`, `IoU = 0.526`) during a foreground coat/bag occlusion (`F516–F530`) and re-initialized **`ID 69`** at `F531` (`IoU = 0.919`) — **ID switch (`58 -> 69`)**.
+- **After (`mot17_05_gt52_after.png`):** Promoted Candidate E tracked `GT 52` as **`ID 55`** (`F515`, `IoU = 0.526`), protected active IDs from geometric hijack via `A6` + low-conf `NSA (< 0.50)`, re-matched at `F530` (`IoU = 0.836`), and held **`ID 55`** at `F531` (`IoU = 0.951`) — **`0` switches across `837` frames**.
 
 ---
 
-## Example 3 — `MOT17-05-FRCNN` (Moving Panning Street Camera, `GT 36`)
+## Part 2 — Honest Audit of Earlier Failure Cases (Kept Strictly as Failure Analysis)
 
-- **Before (`mot17_05_gt36_before.png`):** `TrackGuard 1.0 (+CMC)` — `F329 (ID 19) -> F330 (ID 11)` (**1-frame panning crowd switch**; `1.0` without CMC also flipped twice at `F318->321`).
-- **After (`mot17_05_gt36_after.png`):** `TrackGuard 2.0 (P1 + P4)` — **`F329->F330` HELD cleanly (`ID 24` kept across `F311–F331`)**, whereas an earlier crossing hijack at `F305 (ID 22) -> F311 (ID 24)` **REMAINED** (`YOLOX-Nano` Candidate E also switches `ID 45 -> ID 46` at `F302->F304`).
-- **Outcome Classification:** **REDUCED late panning switch at `F329–F330` (PREVENTED vs `1.0 +CMC`); `F305->F311` Stage-1a switch REMAINED**.
+The three original failure-case panels ([`evidence/id_switch_summary.md`](../id_switch_summary.md), `case1..case3_*.png`) were audited against raw `gt.txt` and prediction outputs and are explicitly documented below as **remaining failure cases**, **not** as solved examples:
 
-### What Happened & Technical Root Cause
-1. Between `F329` and `F330` (`MOT17-05` panning street crowd), `TrackGuard 1.0 (+CMC)` lost continuity on `GT 36` and swapped `ID 19 -> ID 11`. Under `TrackGuard 2.0`, Fast CMC (`94–107` RANSAC inliers), `freeze_size_on_miss`, and guarded `P1` low-confidence recovery maintained `ID 24` steadily across `F311–F331`.
-2. Earlier at `F306`, `GT 36` dipped below `0.50` confidence (`0.79`-IoU detection existed in `[0.20, 0.50)`), while adjacent pedestrian `GT 33` matched active `ID 22` in **Stage 1a** (`IoU = 0.82`) before **Stage 3b (`P1`)** could run. `GT 36` then initialized `ID 24` (`F307–F311`).
-3. Promoting `A6` (`stage1a_refuse_thresh = 0.65`) + low-conf `NSA` (`< 0.50`) into **Candidate E (`v2_video()`)** cuts combined MOT17-dev `YOLOX-Nano` IDSW from `175` to `144` (`HOTA 30.34 -> 32.99`), though high-confidence neighbor steals in Stage 1a with similar appearance remain a documented limitation.
+| Audited Case | Baseline IDs | Improved IDs | Audit Classification | Honest Explanation |
+|---|---|---|---|---|
+| `MOT17-04 GT 85` (`1.0` vs `2.0 v2()`) | `F36: 19 -> F52: 21` | `F36: 19 -> F53: 31` | **C. NOT IMPROVED** | Similar clothing histograms (`sim >= 0.65`) allow geometric Stage 1a to stay locked on neighbor `GT 89`; aggregate `04` IDSW improved (`68->32->29` w/ A6), yet `GT 85` still switches. |
+| `MOT17-11 GT 14` (`1.0` vs `2.0 v2()`) | `4` switches (`F83->85: 10->1`, `F314->338`, `F355->356`, `F616->633`) | `2` switches (`F85` kept `10`; `F314->338: 10->24`, `F616->633: 24->33`) | **B. IMPROVED BUT NOT FIXED** | Fast CMC + Stage 1b fixed `F83->85` and `F355->356` (`4 -> 2` switches on `GT 14`), but prolonged `24`-frame foreground shopper occlusion at `F314->338` still caused a switch. |
+| `MOT17-05 GT 36` (`1.0 +CMC` vs `2.0 P1+P4`) | `1` switch (`F329->330: 19->11`) | `1` switch (`F305->311: 22->24`; `F330` kept `24`) | **C. NOT IMPROVED** *(prior frame pairing `F329/330` vs `F311/330` was **D. INVALID COMPARISON**)* | Even though `F330` held `ID 24`, a Stage-1a high-conf neighbor steal occurred earlier at `F305->F311` (`1 -> 1` switch on `GT 36`; `YOLOX A -> E` also switched at `F302->F304`). |
