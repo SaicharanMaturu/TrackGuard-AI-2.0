@@ -1,0 +1,17 @@
+WALKTHROUGH VIDEO STATUS: PENDING (User Recording Required)
+
+Repository: https://github.com/SaicharanMaturu/TrackGuard-AI-2.0.git
+Branch: trackguard-2.0
+Requirements: 5-8 minute voiceover screen capture covering:
+  1. Fresh clone & single-command startup (`docker compose up --build -d`)
+  2. Live app usage (normal sample/upload input + invalid input rejection)
+  3. End-to-end code walkthrough (frontend -> FastAPI -> YOLOX -> TrackGuardTracker -> MP4)
+  4. Engineering decisions, separated benchmark results, AI workflows used, and test verification
+  5. Known limitations and next steps
+
+Prepared Guide Ready For Recording:
+  - docs/TRACKGUARD_WALKTHROUGH_GUIDE.html (7-minute phone- & laptop-ready script + visuals)
+  - docs/walkthrough_script.md
+
+FINAL RECORDED VIDEO URL:
+PENDING - Replace this line with your unlisted YouTube / shareable video URL after recording.

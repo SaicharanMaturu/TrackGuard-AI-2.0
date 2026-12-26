@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs>
+  <marker id="arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#38BDF8"/></marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#10B981"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#F59E0B"/></marker>
+  <marker id="arr-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#22D3EE"/></marker>
+</defs>
+<rect width="1600" height="960" fill="#060A13"/>
+<text x="30" y="38" font-size="22" fill="#F1F5F9" text-anchor="start" font-weight="700">TrackGuard AI 2.0 — Verified End-to-End System Architecture</text>
+<text x="30" y="62" font-size="12" fill="#38BDF8" text-anchor="start">3 Docker Compose Services (frontend | gateway :8081 | tracker :8000) · Explicit Separation: YOLOX-Nano ONNX vs. Custom TrackGuardTracker (Candidate E)</text>
+<rect x="1060" y="18" width="128" height="28" rx="6" fill="#121C30" stroke="#64748B" stroke-width="1.3"/>
+<text x="1124" y="36" font-size="10" fill="#64748B" text-anchor="middle" font-weight="700">Docker Boundary</text>
+<rect x="1202" y="18" width="128" height="28" rx="6" fill="#121C30" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="1266" y="36" font-size="10" fill="#F59E0B" text-anchor="middle" font-weight="700">3rd-Party ONNX</text>
+<rect x="1344" y="18" width="128" height="28" rx="6" fill="#121C30" stroke="#10B981" stroke-width="1.3"/>
+<text x="1408" y="36" font-size="10" fill="#10B981" text-anchor="middle" font-weight="700">Custom Tracker</text>
+<rect x="1476" y="18" width="128" height="28" rx="6" fill="#121C30" stroke="#22D3EE" stroke-width="1.3"/>
+<text x="1540" y="36" font-size="10" fill="#22D3EE" text-anchor="middle" font-weight="700">Feedback Loop</text>
+<path d="M 815 152 L 815 92 L 192 92 L 192 146" fill="none" stroke="#22D3EE" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#arr-cyan)"/>
+<rect x="287.5" y="81" width="435" height="20" rx="5" fill="#060A13" stroke="#22D3EE" stroke-width="0.9"/>
+<text x="505" y="95" font-size="10" fill="#22D3EE" text-anchor="middle" font-weight="700">13 &amp; 14. GET /track/{job_id} (500ms poll) + H.264 MP4 stream to React UI</text>
+<rect x="30" y="118" width="324" height="190" rx="12" fill="#080F1D" stroke="#475569" stroke-width="1.8" stroke-dasharray="8,5"/>
+<text x="44" y="139" font-size="11" fill="#94A3B8" text-anchor="start" font-weight="700">CONTAINER 1: frontend (nginx:1.27)</text>
+<rect x="44" y="150" width="296" height="144" rx="10" fill="#0C1322" stroke="#0EA5E9" stroke-width="1.6"/>
+<rect x="44" y="150" width="296" height="30" rx="10" fill="#121C30"/>
+<rect x="44" y="168" width="296" height="12" fill="#121C30"/>
+<line x1="44" y1="180" x2="340" y2="180" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="56" y="170" font-size="12" fill="#38BDF8" text-anchor="start" font-weight="700">1 &amp; 14. React 18 + TypeScript SPA</text>
+<text x="56" y="200" font-size="11" fill="#CBD5E1" text-anchor="start">UploadStudio: &lt;=20s / &lt;=100MB, samples</text>
+<text x="56" y="220" font-size="11" fill="#CBD5E1" text-anchor="start">Mode radio: cmc (default) | baseline</text>
+<text x="56" y="240" font-size="11" fill="#CBD5E1" text-anchor="start">ProcessingTracker: 500ms polling loop</text>
+<text x="56" y="260" font-size="11" fill="#10B981" text-anchor="start">VideoResultsStage, Registry &amp; Trajectory</text>
+<rect x="386" y="118" width="234" height="190" rx="12" fill="#080F1D" stroke="#475569" stroke-width="1.8" stroke-dasharray="8,5"/>
+<text x="400" y="139" font-size="11" fill="#94A3B8" text-anchor="start" font-weight="700">CONTAINER 2: gateway (:8081)</text>
+<rect x="400" y="150" width="206" height="144" rx="10" fill="#0C1322" stroke="#22D3EE" stroke-width="1.6"/>
+<rect x="400" y="150" width="206" height="30" rx="10" fill="#121C30"/>
+<rect x="400" y="168" width="206" height="12" fill="#121C30"/>
+<line x1="400" y1="180" x2="606" y2="180" stroke="#22D3EE" stroke-width="1.2"/>
+<text x="412" y="170" font-size="12" fill="#22D3EE" text-anchor="start" font-weight="700">2. Nginx Reverse Proxy</text>
+<text x="412" y="200" font-size="11" fill="#22D3EE" text-anchor="start">gateway/nginx.conf (:8081-&gt;:80)</text>
+<text x="412" y="220" font-size="11" fill="#CBD5E1" text-anchor="start">client_max_body_size 110M</text>
+<text x="412" y="240" font-size="11" fill="#CBD5E1" text-anchor="start">/ -&gt; frontend:80</text>
+<text x="412" y="260" font-size="11" fill="#CBD5E1" text-anchor="start">/health,/track*,/samples -&gt; :8000</text>
+<rect x="652" y="118" width="918" height="814" rx="14" fill="#070D19" stroke="#0EA5E9" stroke-width="2.0" stroke-dasharray="9,5"/>
+<text x="668" y="139" font-size="11" fill="#38BDF8" text-anchor="start" font-weight="700">CONTAINER 3: tracker (python:3.12-slim · uvicorn :8000 · FastAPI + Detector + Video + Tracker on CPU)</text>
+<rect x="668" y="150" width="282" height="144" rx="10" fill="#0C1322" stroke="#0EA5E9" stroke-width="1.6"/>
+<rect x="668" y="150" width="282" height="30" rx="10" fill="#121C30"/>
+<rect x="668" y="168" width="282" height="12" fill="#121C30"/>
+<line x1="668" y1="180" x2="950" y2="180" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="680" y="170" font-size="12" fill="#38BDF8" text-anchor="start" font-weight="700">3. FastAPI API (backend/app/main.py)</text>
+<text x="680" y="200" font-size="11" fill="#CBD5E1" text-anchor="start">POST /track (stream &lt;=100MB -&gt; 413)</text>
+<text x="680" y="220" font-size="11" fill="#CBD5E1" text-anchor="start">validate_video_file() &lt;=20.25s -&gt; 400</text>
+<text x="680" y="240" font-size="11" fill="#10B981" text-anchor="start">GET /health (v2_video_..._a6_low_nsa)</text>
+<text x="680" y="260" font-size="11" fill="#CBD5E1" text-anchor="start">GET /track/{job_id}, /video, /samples</text>
+<rect x="972" y="150" width="286" height="144" rx="10" fill="#0C1322" stroke="#0EA5E9" stroke-width="1.6"/>
+<rect x="972" y="150" width="286" height="30" rx="10" fill="#121C30"/>
+<rect x="972" y="168" width="286" height="12" fill="#121C30"/>
+<line x1="972" y1="180" x2="1258" y2="180" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="984" y="170" font-size="12" fill="#38BDF8" text-anchor="start" font-weight="700">4 &amp; 13. JobManager (job_manager.py)</text>
+<text x="984" y="200" font-size="11" fill="#CBD5E1" text-anchor="start">create_job() -&gt; HTTP 202 {job_id}</text>
+<text x="984" y="220" font-size="11" fill="#CBD5E1" text-anchor="start">ThreadPoolExecutor(max_workers=2)</text>
+<text x="984" y="240" font-size="11" fill="#10B981" text-anchor="start">Disk jobs/*.json persistence (&lt;=50)</text>
+<text x="984" y="260" font-size="11" fill="#CBD5E1" text-anchor="start">Returns status, progress, meta, tracks</text>
+<rect x="1280" y="150" width="274" height="144" rx="10" fill="#0C1322" stroke="#22D3EE" stroke-width="1.6"/>
+<rect x="1280" y="150" width="274" height="30" rx="10" fill="#121C30"/>
+<rect x="1280" y="168" width="274" height="12" fill="#121C30"/>
+<line x1="1280" y1="180" x2="1554" y2="180" stroke="#22D3EE" stroke-width="1.2"/>
+<text x="1292" y="170" font-size="12" fill="#22D3EE" text-anchor="start" font-weight="700">12. Video Render (processor.py)</text>
+<text x="1292" y="200" font-size="11" fill="#CBD5E1" text-anchor="start">_draw_annotations() + 20pt trails</text>
+<text x="1292" y="220" font-size="11" fill="#CBD5E1" text-anchor="start">HUD: Active IDs &amp; CMC/No-CMC mode</text>
+<text x="1292" y="240" font-size="11" fill="#CBD5E1" text-anchor="start">_transcode_browser_mp4() (ffmpeg)</text>
+<text x="1292" y="260" font-size="11" fill="#10B981" text-anchor="start">Updates metadata &amp; track summaries</text>
+<line x1="340" y1="222" x2="398" y2="222" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+<line x1="606" y1="222" x2="666" y2="222" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+<line x1="950" y1="222" x2="970" y2="222" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+<path d="M 1417 294 L 1417 316 L 1115 316 L 1115 298" fill="none" stroke="#22D3EE" stroke-width="2.0" stroke-dasharray="5,3" marker-end="url(#arr-cyan)"/>
+<rect x="1150.5" y="305" width="235" height="20" rx="5" fill="#060A13" stroke="#22D3EE" stroke-width="0.9"/>
+<text x="1268" y="319" font-size="10" fill="#22D3EE" text-anchor="middle" font-weight="700">Completed MP4 + metadata + tracks[]</text>
+<rect x="30" y="336" width="590" height="596" rx="14" fill="#080F1D" stroke="#1E2E4A" stroke-width="1.6"/>
+<text x="50" y="368" font-size="16" fill="#F1F5F9" text-anchor="start" font-weight="700">Execution Order &amp; Key Tracking Design Invariants</text>
+<text x="50" y="391" font-size="11" fill="#38BDF8" text-anchor="start">Per-frame sequence inside process_video() -&gt; TrackGuardTracker.step() (v2_video)</text>
+<rect x="48" y="412" width="554" height="77" rx="8" fill="#0C1322" stroke="#1E2E4A" stroke-width="1.2"/>
+<rect x="48" y="412" width="6" height="77" rx="3" fill="#F59E0B"/>
+<text x="64" y="434" font-size="11" fill="#F59E0B" text-anchor="start" font-weight="700">1. YOLOX-Nano Detection  [yolox_onnx.py · 3rd-Party]</text>
+<text x="64" y="456" font-size="10" fill="#CBD5E1" text-anchor="start">416x416 letterbox, per_class_nms(0.45), conf &gt;= 0.20 across 8 COCO classes.</text>
+<text x="64" y="474" font-size="10" fill="#CBD5E1" text-anchor="start">Splits high_dets (&gt;= 0.50) vs low_dets [0.20, 0.50).</text>
+<rect x="48" y="497" width="554" height="77" rx="8" fill="#0C1322" stroke="#1E2E4A" stroke-width="1.2"/>
+<rect x="48" y="497" width="6" height="77" rx="3" fill="#10B981"/>
+<text x="64" y="519" font-size="11" fill="#10B981" text-anchor="start" font-weight="700">2. Appearance Snapshot  [appearance.py · 72-D HSV]</text>
+<text x="64" y="541" font-size="10" fill="#CBD5E1" text-anchor="start">Crops central 60% width x torso/legs only for &gt;= 0.50 detections; sqrt</text>
+<text x="64" y="559" font-size="10" fill="#CBD5E1" text-anchor="start">normalization makes dot product equal Bhattacharyya sim [0,1].</text>
+<rect x="48" y="582" width="554" height="77" rx="8" fill="#0C1322" stroke="#1E2E4A" stroke-width="1.2"/>
+<rect x="48" y="582" width="6" height="77" rx="3" fill="#0EA5E9"/>
+<text x="64" y="604" font-size="11" fill="#0EA5E9" text-anchor="start" font-weight="700">3. Kalman Predict (FIRST)  [kalman.py]</text>
+<text x="64" y="626" font-size="10" fill="#CBD5E1" text-anchor="start">BoxKalmanFilter.predict(dt=1.0) advances 8-D [cx, cy, w, h, vx, vy, vw, vh]</text>
+<text x="64" y="644" font-size="10" fill="#CBD5E1" text-anchor="start">for all active &amp; coasting tracks; clamps w, h &gt;= 4.0 px.</text>
+<rect x="48" y="667" width="554" height="77" rx="8" fill="#0C1322" stroke="#1E2E4A" stroke-width="1.2"/>
+<rect x="48" y="667" width="6" height="77" rx="3" fill="#0EA5E9"/>
+<text x="64" y="689" font-size="11" fill="#0EA5E9" text-anchor="start" font-weight="700">4. CMC Warp (AFTER Predict, BEFORE Assoc)  [cmc.py]</text>
+<text x="64" y="711" font-size="10" fill="#CBD5E1" text-anchor="start">Masks &gt;= 0.50 fg boxes, tracks Shi-Tomasi corners via LK (fast_mode), fits</text>
+<text x="64" y="729" font-size="10" fill="#CBD5E1" text-anchor="start">4-DOF RANSAC M=[A|t]; deadband &lt;0.4px/gates bypass.</text>
+<rect x="48" y="752" width="554" height="77" rx="8" fill="#0C1322" stroke="#1E2E4A" stroke-width="1.2"/>
+<rect x="48" y="752" width="6" height="77" rx="3" fill="#10B981"/>
+<text x="64" y="774" font-size="11" fill="#10B981" text-anchor="start" font-weight="700">5. Priority Association  [association.py · Hungarian]</text>
+<text x="64" y="796" font-size="10" fill="#CBD5E1" text-anchor="start">Stage 1a active (A6 veto &lt;0.65) -&gt; Stage 1b coasting (Pass A &lt;0.75 / Pass B</text>
+<text x="64" y="814" font-size="10" fill="#CBD5E1" text-anchor="start">&gt;=0.85) -&gt; Stage 2 tentative -&gt; Stage 3b P1 w/ NSA R.</text>
+<rect x="48" y="837" width="554" height="77" rx="8" fill="#0C1322" stroke="#1E2E4A" stroke-width="1.2"/>
+<rect x="48" y="837" width="6" height="77" rx="3" fill="#22D3EE"/>
+<text x="64" y="859" font-size="11" fill="#22D3EE" text-anchor="start" font-weight="700">6. Lifecycle, P4 &amp; Archive  [track.py · tracker.py]</text>
+<text x="64" y="881" font-size="10" fill="#CBD5E1" text-anchor="start">P4 suppresses duplicate init (IoU &gt;= 0.38 &amp; sim &gt;= 0.85 / IoA &gt;= 0.80).</text>
+<text x="64" y="899" font-size="10" fill="#CBD5E1" text-anchor="start">Misses freeze vw,vh=0; delete &gt; 4.0 s. Emits confirmed tracks.</text>
+<text x="672" y="362" font-size="14" fill="#F1F5F9" text-anchor="start" font-weight="700">Per-Frame Tracking Loop: process_video() -&gt; TrackGuardTracker.step()</text>
+<path d="M 1030 294 L 1030 332 L 775 332 L 775 376" fill="none" stroke="#38BDF8" stroke-width="2.0" marker-end="url(#arr-sky)"/>
+<rect x="797.5" y="321" width="185" height="20" rx="5" fill="#060A13" stroke="#38BDF8" stroke-width="0.9"/>
+<text x="890" y="335" font-size="10" fill="#38BDF8" text-anchor="middle" font-weight="700">Decode video frame-by-frame</text>
+<rect x="668" y="380" width="278" height="156" rx="10" fill="#0C1322" stroke="#F59E0B" stroke-width="1.6"/>
+<rect x="668" y="380" width="278" height="30" rx="10" fill="#121C30"/>
+<rect x="668" y="398" width="278" height="12" fill="#121C30"/>
+<line x1="668" y1="410" x2="946" y2="410" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="680" y="400" font-size="12" fill="#F59E0B" text-anchor="start" font-weight="700">5. Detector (3rd-Party ONNX)</text>
+<text x="680" y="430" font-size="11" fill="#F59E0B" text-anchor="start">YOLOXOnnxDetector.detect()</text>
+<text x="680" y="450" font-size="11" fill="#CBD5E1" text-anchor="start">416x416 CPU, per_class_nms(0.45)</text>
+<text x="680" y="470" font-size="11" fill="#10B981" text-anchor="start">filtered_dets: conf &gt;= 0.50</text>
+<text x="680" y="490" font-size="11" fill="#F59E0B" text-anchor="start">low_dets: [0.20, 0.50) -&gt; Stage 3b</text>
+<text x="680" y="510" font-size="11" fill="#22D3EE" text-anchor="start">extract_clothing_histograms() (&gt;=0.50)</text>
+<rect x="972" y="380" width="278" height="156" rx="10" fill="#0C1322" stroke="#0EA5E9" stroke-width="1.6"/>
+<rect x="972" y="380" width="278" height="30" rx="10" fill="#121C30"/>
+<rect x="972" y="398" width="278" height="12" fill="#121C30"/>
+<line x1="972" y1="410" x2="1250" y2="410" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="984" y="400" font-size="12" fill="#0EA5E9" text-anchor="start" font-weight="700">7. Kalman Predict (FIRST)</text>
+<text x="984" y="430" font-size="11" fill="#38BDF8" text-anchor="start">BoxKalmanFilter.predict(dt=1.0)</text>
+<text x="984" y="450" font-size="11" fill="#CBD5E1" text-anchor="start">State: [cx, cy, w, h, vx, vy, vw, vh]</text>
+<text x="984" y="470" font-size="11" fill="#CBD5E1" text-anchor="start">Advances ALL active &amp; coasting tracks</text>
+<text x="984" y="490" font-size="11" fill="#CBD5E1" text-anchor="start">Enforces min width/height &gt;= 4.0 px</text>
+<text x="984" y="510" font-size="11" fill="#94A3B8" text-anchor="start">Tracks lost_seconds via 1/fps</text>
+<rect x="1276" y="380" width="278" height="156" rx="10" fill="#0C1322" stroke="#0EA5E9" stroke-width="1.6"/>
+<rect x="1276" y="380" width="278" height="30" rx="10" fill="#121C30"/>
+<rect x="1276" y="398" width="278" height="12" fill="#121C30"/>
+<line x1="1276" y1="410" x2="1554" y2="410" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="1288" y="400" font-size="12" fill="#0EA5E9" text-anchor="start" font-weight="700">8. CMC (AFTER Predict, BEFORE Assoc)</text>
+<text x="1288" y="430" font-size="11" fill="#38BDF8" text-anchor="start">CameraMotionEstimator.estimate()</text>
+<text x="1288" y="450" font-size="11" fill="#CBD5E1" text-anchor="start">Masks &gt;=0.50 fg + Shi-Tomasi + LK</text>
+<text x="1288" y="470" font-size="11" fill="#CBD5E1" text-anchor="start">fast_mode reuse + RANSAC 4-DOF M</text>
+<text x="1288" y="490" font-size="11" fill="#10B981" text-anchor="start">Valid -&gt; apply_camera_motion(M)</text>
+<text x="1288" y="510" font-size="11" fill="#F59E0B" text-anchor="start">Fallback or &lt;0.4px deadband -&gt; Identity</text>
+<line x1="946" y1="458" x2="970" y2="458" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+<line x1="1250" y1="458" x2="1274" y2="458" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+<path d="M 807 536 L 807 564 L 1438 564 L 1438 626" fill="none" stroke="#F59E0B" stroke-width="1.9" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+<rect x="900.0" y="553" width="320" height="20" rx="5" fill="#060A13" stroke="#F59E0B" stroke-width="0.9"/>
+<text x="1060" y="567" font-size="10" fill="#F59E0B" text-anchor="middle" font-weight="700">low_dets [0.20, 0.50) routed directly to Stage 3b (P1)</text>
+<line x1="1415" y1="536" x2="1415" y2="582" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+<rect x="1392.5" y="547" width="95" height="20" rx="5" fill="#060A13" stroke="#38BDF8" stroke-width="0.9"/>
+<text x="1440" y="561" font-size="10" fill="#38BDF8" text-anchor="middle" font-weight="700">CMC warped</text>
+<rect x="668" y="586" width="886" height="202" rx="12" fill="#0C1322" stroke="#10B981" stroke-width="1.8"/>
+<rect x="668" y="586" width="886" height="32" rx="12" fill="#121C30"/>
+<rect x="668" y="604" width="886" height="14" fill="#121C30"/>
+<line x1="668" y1="618" x2="1554" y2="618" stroke="#10B981" stroke-width="1.3"/>
+<text x="682" y="608" font-size="12" fill="#10B981" text-anchor="start" font-weight="700">6, 9 &amp; 10. Custom TrackGuardTracker.step() — Multi-Stage Association &amp; Recovery (Hungarian linear_sum_assignment)</text>
+<rect x="680" y="630" width="210" height="144" rx="8" fill="#121C30" stroke="#10B981" stroke-width="1.2"/>
+<text x="690" y="650" font-size="11" fill="#10B981" text-anchor="start" font-weight="700">Stage 1a: Active (tsu &lt;= 1)</text>
+<line x1="686" y1="658" x2="884" y2="658" stroke="#1E2E4A" stroke-width="1"/>
+<text x="690" y="678" font-size="10" fill="#CBD5E1" text-anchor="start">vs filtered_dets (&gt;= 0.50)</text>
+<text x="690" y="701" font-size="10" fill="#F1F5F9" text-anchor="start">0.65 IoU + 0.25 dist + 0.10 scale</text>
+<text x="690" y="724" font-size="10" fill="#22D3EE" text-anchor="start">Same-class + A6 veto (&lt; 0.65)</text>
+<text x="690" y="747" font-size="10" fill="#10B981" text-anchor="start">Match -&gt; KF + HSV EMA (0.10)</text>
+<rect x="896" y="630" width="210" height="144" rx="8" fill="#121C30" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="906" y="650" font-size="11" fill="#38BDF8" text-anchor="start" font-weight="700">Stage 1b: Coasting (tsu &gt; 1)</text>
+<line x1="902" y1="658" x2="1100" y2="658" stroke="#1E2E4A" stroke-width="1"/>
+<text x="906" y="678" font-size="10" fill="#CBD5E1" text-anchor="start">vs remaining &gt;= 0.50 dets</text>
+<text x="906" y="701" font-size="10" fill="#F1F5F9" text-anchor="start">Pass A: geom + HSV veto (&lt;0.75)</text>
+<text x="906" y="724" font-size="10" fill="#22D3EE" text-anchor="start">Pass B: rescue (sim &gt;= 0.85,</text>
+<text x="906" y="747" font-size="10" fill="#22D3EE" text-anchor="start">  reach &lt;= 2.0h, scale &lt;= 1.35)</text>
+<rect x="1112" y="630" width="210" height="144" rx="8" fill="#121C30" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="1122" y="650" font-size="11" fill="#0EA5E9" text-anchor="start" font-weight="700">Stage 2: Tentative Tracks</text>
+<line x1="1118" y1="658" x2="1316" y2="658" stroke="#1E2E4A" stroke-width="1"/>
+<text x="1122" y="678" font-size="10" fill="#CBD5E1" text-anchor="start">vs remaining &gt;= 0.50 dets</text>
+<text x="1122" y="701" font-size="10" fill="#CBD5E1" text-anchor="start">Composite cost + class gate</text>
+<text x="1122" y="724" font-size="10" fill="#10B981" text-anchor="start">hits &gt;= 2 -&gt; CONFIRMED</text>
+<text x="1122" y="747" font-size="10" fill="#F43F5E" text-anchor="start">Missed &gt; 3 frames -&gt; DELETE</text>
+<rect x="1328" y="630" width="210" height="144" rx="8" fill="#121C30" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="1338" y="650" font-size="11" fill="#F59E0B" text-anchor="start" font-weight="700">Stage 3b (P1): Low-Conf</text>
+<line x1="1334" y1="658" x2="1532" y2="658" stroke="#1E2E4A" stroke-width="1"/>
+<text x="1338" y="678" font-size="10" fill="#CBD5E1" text-anchor="start">Unmatched CONF vs [0.20,0.50)</text>
+<text x="1338" y="701" font-size="10" fill="#F59E0B" text-anchor="start">strict_iou &gt;= 0.40, consec &lt; 3</text>
+<text x="1338" y="724" font-size="10" fill="#F43F5E" text-anchor="start">NO tsu reset | NO HSV EMA</text>
+<text x="1338" y="747" font-size="10" fill="#38BDF8" text-anchor="start">NSA scales R: 1 + 4(1 - c)^2</text>
+<rect x="668" y="812" width="566" height="106" rx="10" fill="#0C1322" stroke="#22D3EE" stroke-width="1.6"/>
+<rect x="668" y="812" width="566" height="30" rx="10" fill="#121C30"/>
+<rect x="668" y="830" width="566" height="12" fill="#121C30"/>
+<line x1="668" y1="842" x2="1234" y2="842" stroke="#22D3EE" stroke-width="1.2"/>
+<text x="680" y="832" font-size="12" fill="#22D3EE" text-anchor="start" font-weight="700">11. Step 4 (P4 Dup Suppress), Track Lifecycle (track.py) &amp; Step 5 Output</text>
+<text x="680" y="862" font-size="11" fill="#CBD5E1" text-anchor="start">Step 4 (P4): unmatched &gt;=0.50 init TENTATIVE unless IoU &gt;= 0.38 &amp; (sim &gt;= 0.85 or IoA &gt;= 0.80)</text>
+<text x="680" y="882" font-size="11" fill="#F59E0B" text-anchor="start">mark_missed(): freeze_size_on_miss (vw=vh=0); CONFIRMED expire after max_lost_seconds = 4.0s</text>
+<text x="680" y="902" font-size="11" fill="#10B981" text-anchor="start">Emits CONFIRMED (tsu==0 or P1) -&gt; _draw_annotations(); full history kept in archive</text>
+<rect x="1254" y="812" width="300" height="106" rx="10" fill="#0C1322" stroke="#10B981" stroke-width="1.6"/>
+<rect x="1254" y="812" width="300" height="30" rx="10" fill="#121C30"/>
+<rect x="1254" y="830" width="300" height="12" fill="#121C30"/>
+<line x1="1254" y1="842" x2="1554" y2="842" stroke="#10B981" stroke-width="1.2"/>
+<text x="1266" y="832" font-size="12" fill="#10B981" text-anchor="start" font-weight="700">State &amp; Re-ID Feedback</text>
+<text x="1266" y="862" font-size="11" fill="#22D3EE" text-anchor="start">High-conf match: blend_appearance(0.1)</text>
+<text x="1266" y="882" font-size="11" fill="#38BDF8" text-anchor="start">BoxKalmanFilter.update() (Joseph PSD)</text>
+<text x="1266" y="902" font-size="11" fill="#10B981" text-anchor="start">Stored on Track for next frame step()</text>
+<line x1="951" y1="788" x2="951" y2="810" stroke="#22D3EE" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+<line x1="1234" y1="865" x2="1252" y2="865" stroke="#10B981" stroke-width="2.2" marker-end="url(#arr-green)"/>
+<path d="M 1554 865 L 1562 865 L 1562 222 L 1556 222" fill="none" stroke="#22D3EE" stroke-width="2.0" marker-end="url(#arr-cyan)"/>
+</svg>

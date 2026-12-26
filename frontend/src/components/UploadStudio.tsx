@@ -4,6 +4,7 @@ import {
   HealthResponse,
   SampleInfo,
 } from "../types";
+import { FleetClassStrip } from "./AutomotiveVisuals";
 import {
   AlertCircleIcon,
   AlertTriangleIcon,
@@ -316,70 +317,25 @@ export function UploadStudio({
   const hasValidFile = Boolean(selectedFile && !validation.blocking);
   const canLaunch = !busy && (hasValidFile || Boolean(selectedSample));
 
-  const connectionLabel =
-    healthState === "connected"
-      ? `API Online (${health?.detector_backend || "ready"})`
-      : healthState === "connecting"
-        ? "Connecting to /health..."
-        : "Backend Disconnected";
-
   return (
     <div className="upload-studio">
-      {/* 1 & 2. Workspace heading + Backend connection status */}
-      <div className="workspace-intro-bar">
-        <div>
-          <h2 className="workspace-heading">Multi-Object Tracking Studio</h2>
-          <p className="workspace-desc">
-            Upload moving-camera or street video clips (up to 20s), configure Camera Motion Compensation, and analyze preserved object identities.
-          </p>
-        </div>
-
-        <div className="workspace-conn-cluster">
-          <span
-            className={`health-status-pill ${healthState}`}
-            title={healthError || undefined}
-          >
-            <span
-              className={`dot ${
-                healthState === "connected"
-                  ? "ok"
-                  : healthState === "disconnected"
-                    ? "err"
-                    : ""
-              }`}
-            />
-            <span>{connectionLabel}</span>
-            {healthState === "disconnected" && (
-              <button
-                type="button"
-                className="health-retry-btn"
-                onClick={onRefreshHealth}
-                aria-label="Retry backend health connection"
-                title="Retry /health check"
-              >
-                <RefreshIcon size={13} />
-              </button>
-            )}
-          </span>
-        </div>
-      </div>
-
       {/* Main Studio Grid */}
-      <div className="studio-layout-grid">
+      <div className="studio-grid">
         {/* Left Column: Main Upload Panel + Selected Preview + Sample Video Library */}
         <div className="studio-main-col">
-          {/* 3. Main Video Upload Area */}
-          <section className="card studio-upload-card">
+          {/* 1. Main Video Upload Area */}
+          <section className="card">
             <div className="card-header-row">
               <div>
-                <h2>1. Video Input</h2>
+                <div className="section-kicker">01 / Source Ingest</div>
+                <h2 className="card-title">Video Input</h2>
                 <p className="card-subtitle">
                   Drag and drop a local clip or select a bundled sequence below.
                 </p>
               </div>
-              <div className="format-pill-row" aria-label="Supported formats and limits">
-                <span className="badge badge-neutral">Max 20s</span>
-                <span className="badge badge-neutral">Max 100 MB</span>
+              <div className="file-row" aria-label="Supported formats and limits">
+                <span className="badge">Max 20s</span>
+                <span className="badge">Max 100 MB</span>
               </div>
             </div>
 
@@ -414,8 +370,8 @@ export function UploadStudio({
               onDragLeave={() => setDragActive(false)}
               onDrop={handleDrop}
             >
-              <div className="dropzone-icon-ring">
-                <UploadCloudIcon size={28} strokeWidth={1.75} />
+              <div className="dropzone-icon-box">
+                <UploadCloudIcon size={24} strokeWidth={1.75} />
               </div>
               <div className="dropzone-copy">
                 <h3>
@@ -427,7 +383,8 @@ export function UploadStudio({
                   Frames are validated server-side with OpenCV and processed on CPU via YOLOX-Nano and Candidate E.
                 </p>
               </div>
-              <div className="dropzone-formats">
+              <FleetClassStrip />
+              <div className="format-chips-row">
                 {SUPPORTED_LABELS.map((fmt) => (
                   <span key={fmt} className="format-chip">
                     {fmt}
@@ -485,7 +442,7 @@ export function UploadStudio({
                         <span className="preview-file-name" title={selectedFile.name}>
                           {selectedFile.name}
                         </span>
-                        <span className="badge badge-blue mono">
+                        <span className="badge badge-cyan mono">
                           {validation.extension}
                         </span>
                       </div>
@@ -596,7 +553,8 @@ export function UploadStudio({
           <section className="card">
             <div className="card-header-row">
               <div>
-                <h2>2. Sample Video Library</h2>
+                <div className="section-kicker">02 / Public Clips</div>
+                <h2 className="card-title">Sample Video Library</h2>
                 <p className="card-subtitle">
                   Bundled sequences served directly from <code className="mono">GET /samples</code>.
                 </p>
@@ -695,16 +653,17 @@ export function UploadStudio({
 
         {/* Right Column: 6. Tracking-Mode Selector + 7. Active Engine Spec + 8. Start Tracking Action */}
         <aside className="studio-side-col">
-          <section className="card studio-config-card">
+          <section className="card">
             <div className="card-header-row">
               <div>
-                <h2>3. Tracking Configuration</h2>
+                <div className="section-kicker">03 / Parameters</div>
+                <h2 className="card-title">Tracking Configuration</h2>
                 <p className="card-subtitle">
-                  Both modes use the promoted Candidate E pipeline.
+                  Both modes run the promoted Candidate E pipeline.
                 </p>
               </div>
-              <span className="badge badge-blue">
-                <RadarIcon size={13} />
+              <span className="badge badge-violet">
+                <RadarIcon size={12} />
                 <span>Candidate E</span>
               </span>
             </div>
@@ -724,12 +683,12 @@ export function UploadStudio({
               >
                 <div className="mode-option-head">
                   <span className="mode-option-title">
-                    TRACKGUARD AI 2.0 &mdash; CMC ENABLED
+                    Candidate E + CMC
                   </span>
                   <span className="badge badge-cyan">Recommended</span>
                 </div>
                 <p className="mode-option-desc">
-                  Camera Motion Compensation enabled. Designed for moving-camera footage.
+                  Recommended configuration. Camera Motion Compensation enabled for moving-camera footage.
                 </p>
                 <div className="mode-option-code mono">mode=&quot;cmc&quot;</div>
               </button>
@@ -744,12 +703,12 @@ export function UploadStudio({
               >
                 <div className="mode-option-head">
                   <span className="mode-option-title">
-                    TRACKGUARD AI 2.0 &mdash; NO CMC
+                    Candidate E without CMC
                   </span>
-                  <span className="badge badge-neutral">Ablation</span>
+                  <span className="badge">Ablation</span>
                 </div>
                 <p className="mode-option-desc">
-                  Camera Motion Compensation disabled for comparing Candidate E performance without camera-motion correction.
+                  Baseline ablation mode. Camera Motion Compensation disabled for comparing Candidate E performance without motion compensation.
                 </p>
                 <div className="mode-option-code mono">mode=&quot;baseline&quot;</div>
               </button>
@@ -762,7 +721,7 @@ export function UploadStudio({
                   <SlidersIcon size={14} />
                   <span>Active Candidate E Specification</span>
                 </span>
-                <span className="badge badge-neutral">
+                <span className="badge">
                   <ShieldCheckIcon size={12} />
                   <span>Read-Only</span>
                 </span>

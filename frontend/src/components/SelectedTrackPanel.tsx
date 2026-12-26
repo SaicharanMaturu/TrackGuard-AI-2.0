@@ -61,7 +61,7 @@ export function SelectedTrackPanel({
     );
   }
 
-  const color = trackColor(track.track_id);
+  const color = trackColor(track.track_id, track.class_name);
   const durSec = trackDurationSec(track);
   const frameSpan = trackFrameSpan(track);
   const clipCoveragePct = Math.min(
@@ -86,7 +86,7 @@ export function SelectedTrackPanel({
               <h3 className="selected-track-title tabular-nums">
                 Track #{track.track_id}
               </h3>
-              <span className="badge badge-blue">
+              <span className="badge badge-cyan">
                 {track.class_name || "target"}
                 {typeof track.class_id === "number" ? ` (cls ${track.class_id})` : ""}
               </span>

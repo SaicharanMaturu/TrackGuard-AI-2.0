@@ -189,9 +189,9 @@ export const TrajectoryViewer: React.FC<Props> = ({
           y={padTop}
           width={safeW}
           height={safeH}
-          fill="#060a13"
-          stroke="#1a2740"
-          strokeWidth={1.25 / zoom}
+          fill="#060B18"
+          stroke="rgba(170,184,207,0.2)"
+          strokeWidth={1.1 / zoom}
         />
 
         {/* Coordinate Grid Lines & X/Y Axis Ticks */}
@@ -204,7 +204,7 @@ export const TrajectoryViewer: React.FC<Props> = ({
                 y1={padTop}
                 x2={xPos}
                 y2={padTop + safeH}
-                stroke="#142034"
+                stroke="rgba(170,184,207,0.08)"
                 strokeDasharray="4 4"
                 strokeWidth={1 / zoom}
               />
@@ -212,7 +212,7 @@ export const TrajectoryViewer: React.FC<Props> = ({
                 x={xPos}
                 y={padTop + safeH + axisFontSize + 5}
                 textAnchor="middle"
-                fill="#8494ad"
+                fill="#7285A5"
                 fontSize={axisFontSize}
                 fontFamily="monospace"
               >
@@ -231,7 +231,7 @@ export const TrajectoryViewer: React.FC<Props> = ({
                 y1={yPos}
                 x2={padLeft + safeW}
                 y2={yPos}
-                stroke="#142034"
+                stroke="rgba(170,184,207,0.08)"
                 strokeDasharray="4 4"
                 strokeWidth={1 / zoom}
               />
@@ -239,7 +239,7 @@ export const TrajectoryViewer: React.FC<Props> = ({
                 x={padLeft - 6}
                 y={yPos + axisFontSize * 0.35}
                 textAnchor="end"
-                fill="#8494ad"
+                fill="#7285A5"
                 fontSize={axisFontSize}
                 fontFamily="monospace"
               >
@@ -254,7 +254,7 @@ export const TrajectoryViewer: React.FC<Props> = ({
           {tracks.map((trk) => {
             const isSelected = selectedTrackId === trk.track_id;
             const dimOther = selectedTrackId !== null && !isSelected;
-            const color = trackColor(trk.track_id);
+            const color = trackColor(trk.track_id, trk.class_name);
             const pts = trk.trajectory.map((p) => `${p.cx},${p.cy}`).join(" ");
             const first = trk.trajectory[0];
             const last = trk.trajectory[trk.trajectory.length - 1];
@@ -289,7 +289,7 @@ export const TrajectoryViewer: React.FC<Props> = ({
                     cx={first.cx}
                     cy={first.cy}
                     r={(isSelected ? 5 : 3.2) / Math.sqrt(zoom)}
-                    fill="#060a13"
+                    fill="#080F20"
                     stroke={color}
                     strokeWidth={2 / Math.sqrt(zoom)}
                   />
@@ -322,8 +322,8 @@ export const TrajectoryViewer: React.FC<Props> = ({
                       width={String(trk.track_id).length * labelFontSize * 0.65 + 14}
                       height={labelFontSize + 5}
                       rx={4}
-                      fill="rgba(6, 10, 19, 0.86)"
-                      stroke={isSelected ? color : "#1a2740"}
+                      fill="rgba(8, 15, 32, 0.90)"
+                      stroke={isSelected ? color : "rgba(170,184,207,0.22)"}
                       strokeWidth={1 / Math.sqrt(zoom)}
                     />
                     <text

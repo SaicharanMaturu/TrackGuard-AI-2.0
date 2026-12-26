@@ -1,5 +1,6 @@
 import { TrackSummary } from "../types";
-import { getObservedFrameIntervals, trackColor } from "../utils/trackUtils";
+import { classColor, getObservedFrameIntervals, trackColor } from "../utils/trackUtils";
+import { VehicleSilhouetteIcon } from "./AutomotiveVisuals";
 
 export interface CategoryStat {
   name: string;
@@ -40,7 +41,14 @@ export function CategoryBreakdownChart({
             aria-pressed={isActive}
           >
             <div className="category-bar-head">
-              <span className="category-name">{cat.name}</span>
+              <span className="category-name" style={{ color: classColor(cat.name) }}>
+                <span
+                  className="class-color-dot"
+                  style={{ backgroundColor: classColor(cat.name) }}
+                />
+                <VehicleSilhouetteIcon type={cat.name} size={15} />
+                <span style={{ color: "var(--ink-primary)" }}>{cat.name}</span>
+              </span>
               <span className="category-counts tabular-nums">
                 <strong>{cat.count}</strong> IDs ({cat.pct.toFixed(1)}%) &middot;{" "}
                 {cat.totalHits} hits
@@ -49,7 +57,10 @@ export function CategoryBreakdownChart({
             <div className="category-bar-track">
               <div
                 className="category-bar-fill"
-                style={{ width: `${Math.max(4, cat.pct)}%` }}
+                style={{
+                  width: `${Math.max(4, cat.pct)}%`,
+                  backgroundColor: classColor(cat.name),
+                }}
               />
             </div>
           </button>
@@ -99,7 +110,7 @@ export function TrackPresenceTimeline({
       <div className="presence-rows-scroll" role="list" aria-label="Track presence timeline">
         {tracks.map((trk) => {
           const isSelected = selectedTrackId === trk.track_id;
-          const color = trackColor(trk.track_id);
+          const color = trackColor(trk.track_id, trk.class_name);
           const intervals = getObservedFrameIntervals(trk);
 
           const spanLeftPct = Math.max(

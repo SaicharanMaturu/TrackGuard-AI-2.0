@@ -24,43 +24,33 @@ export function TrackGuardLogo({
       className={className}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="tg-brand-grad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#22d3ee" />
-        </linearGradient>
-        <linearGradient id="tg-brand-fill" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.06" />
-        </linearGradient>
-      </defs>
       <rect
         x="1.5"
         y="1.5"
         width="33"
         height="33"
-        rx="9"
-        fill="url(#tg-brand-fill)"
-        stroke="#1a2740"
+        rx="8"
+        fill="#0D1729"
+        stroke="#192B45"
         strokeWidth="1.25"
       />
-      {/* Corner bounding brackets */}
+      {/* Precision corner tracking reticle */}
       <path
         d="M8.5 13V9.5C8.5 8.94772 8.94772 8.5 9.5 8.5H13M23 8.5H26.5C27.0523 8.5 27.5 8.94772 27.5 9.5V13M27.5 23V26.5C27.5 27.0523 27.0523 27.5 26.5 27.5H23M13 27.5H9.5C8.94772 27.5 8.5 27.0523 8.5 26.5V23"
-        stroke="url(#tg-brand-grad)"
+        stroke="#11C5E8"
         strokeWidth="2"
         strokeLinecap="round"
       />
       {/* Trajectory path & locked identity node */}
       <path
         d="M12.5 22.5C14.5 19.2 16.4 17.5 18 17.5C19.8 17.5 21.4 15.8 23.5 13.5"
-        stroke="#38bdf8"
+        stroke="#8B6CFF"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeDasharray="2.5 2.5"
       />
-      <circle cx="18" cy="17.5" r="3" fill="#22d3ee" />
-      <circle cx="18" cy="17.5" r="5.75" stroke="#0ea5e9" strokeOpacity="0.45" strokeWidth="1.25" />
+      <circle cx="18" cy="17.5" r="2.75" fill="#38D9A9" />
+      <circle cx="18" cy="17.5" r="5.5" stroke="#11C5E8" strokeOpacity="0.45" strokeWidth="1.25" />
     </svg>
   );
 }
@@ -184,9 +174,9 @@ export function SlidersIcon({
       aria-hidden="true"
     >
       <path d="M4 6h16M4 12h16M4 18h16" />
-      <circle cx="9" cy="6" r="2" fill="#0c1322" />
-      <circle cx="15" cy="12" r="2" fill="#0c1322" />
-      <circle cx="11" cy="18" r="2" fill="#0c1322" />
+      <circle cx="9" cy="6" r="2" fill="var(--bg-card)" />
+      <circle cx="15" cy="12" r="2" fill="var(--bg-card)" />
+      <circle cx="11" cy="18" r="2" fill="var(--bg-card)" />
     </svg>
   );
 }
@@ -855,6 +845,105 @@ export function ClockIcon({
     >
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3.2 2" />
+    </svg>
+  );
+}
+
+export function AnalyticsIcon({
+  size = 16,
+  strokeWidth = 1.85,
+  className,
+}: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M3 3v18h18" />
+      <path d="M7 15v3M12 10v8M17 6v12" />
+    </svg>
+  );
+}
+
+export function IdentityIcon({
+  size = 16,
+  strokeWidth = 1.85,
+  className,
+}: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" />
+      <path d="M16 10h5M16 14h4M16 6h3" />
+    </svg>
+  );
+}
+
+export function BookIcon({
+  size = 16,
+  strokeWidth = 1.85,
+  className,
+}: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    </svg>
+  );
+}
+
+export function PanelCollapseIcon({
+  size = 15,
+  strokeWidth = 1.85,
+  collapsed = false,
+  className,
+}: IconProps & { collapsed?: boolean }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M9 3v18" />
+      {collapsed ? <path d="m14 9 3 3-3 3" /> : <path d="m16 9-3 3 3 3" />}
     </svg>
   );
 }

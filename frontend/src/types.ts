@@ -1,4 +1,10 @@
-export type WorkspaceView = "workspace" | "architecture";
+export type NavSection =
+  | "overview"
+  | "studio"
+  | "analytics"
+  | "identities"
+  | "architecture"
+  | "about";
 
 export type HealthConnectionState = "connecting" | "connected" | "disconnected";
 
@@ -71,4 +77,16 @@ export interface HealthResponse {
 export interface SampleInfo {
   name: string;
   size_bytes: number;
+}
+
+export interface RecentSessionRecord {
+  job_id: string;
+  filename: string;
+  mode: "cmc" | "baseline";
+  status: "queued" | "processing" | "completed" | "failed";
+  created_at: string;
+  total_tracks?: number;
+  processing_fps?: number;
+  duration_sec?: number;
+  total_frames?: number;
 }

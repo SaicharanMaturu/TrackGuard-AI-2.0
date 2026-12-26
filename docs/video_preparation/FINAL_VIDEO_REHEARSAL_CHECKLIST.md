@@ -1,40 +1,75 @@
-# TrackGuard AI 2.0 — Final Rehearsal Checklist & 1-Page Cheat Sheet
+# TrackGuard AI 2.0 — Final Pre-Recording Checklist & Window Setup
 
 ---
 
-## Part A — Pre-Recording Verification Checklist
-
-- [ ] **Docker Desktop running & stack healthy:** Confirm `docker compose ps` shows `trackguard2-gateway` (`:8081`), `trackguard2-tracker` (`healthy`), and `trackguard2-frontend` (`Up`). *(Run `docker compose up -d` BEFORE recording!)*
-- [ ] **Git state verified (`trackguard-2.0`):** Remote points to `https://github.com/SaicharanMaturu/TrackGuard-AI-2.0`.
-- [ ] **Tests warm & green:** Run `pytest -q` once beforehand (`51 passed`).
-- [ ] **Browser (`110%` zoom):** Single Chrome tab at `http://localhost:8081`, bookmarks bar hidden (`Ctrl + Shift + B`), Windows **Do Not Disturb** on.
-- [ ] **VS Code (`15 pt`, sidebar collapsed `Ctrl + B`):** Tabs open in order: `main.py`, `job_manager.py`, `processor.py`, `kalman.py`, `cmc.py`, `association.py`, `tracker.py`, `sequence_split.md`, `README.md` (Preview), `WORKFLOW_COMPARISON_KEEP_THE_ID_VS_TRACKGUARD.md`, `evidence/id_switch_summary.md` + `case1..3` PNGs.
-- [ ] **OBS Audio checked:** Desktop audio muted, Mic `-12` to `-6 dB`, 15s test clip verified (`1920x1080`, `30 FPS`, `.mkv` -> `.mp4`).
+## 1. Pre-Recording Environment Checks (Do Before Hitting Record)
+- [ ] **Start Docker Desktop** on Windows (`Docker Engine` Linux pipe must be active — during our session check it was stopped, so launch Docker Desktop first and wait until green).
+- [ ] **Verify Public Clone & Cache (`Option A — True Fresh Clone Demo` OR `Option B — Cached Checkout`):**
+  - *Recommended:* Pre-pull/build `docker compose build` once beforehand in `D:\Documents\TrackGuard AI 2.0` so Docker base layers (`python:3.12-slim`, `node:22-alpine`, `nginx:1.27`) are warm locally, then `rm -rf D:\temp\tg2_demo` before recording so cloning `D:\temp\tg2_demo` and running `docker compose up --build -d` on screen executes fast (~`15–25 s`) and is 100% truthful! *(Also run `docker compose down` inside `D:\Documents\TrackGuard AI 2.0` first if running from `tg2_demo`, so container names `trackguard2-*` and port `:8081` don't conflict!)*
+- [ ] **Warm up `pytest -q` once** beforehand (`51 passed`) so runtime imports/cache are fast when run live at `6:40`.
+- [ ] **Turn ON Windows Do Not Disturb**, close unrelated apps/notifications, mute OBS Desktop Audio, test microphone (`-12` to `-6 dB`), set `1920x1080`, `110%` Chrome zoom (`Ctrl + Shift + B` hides bookmarks), `15 pt` PowerShell (`cls`), `15 pt` VS Code with Left Explorer collapsed (`Ctrl + B`).
 
 ---
 
-## Part B — ONE-PAGE RECORDING CHEAT SHEET
+## 2. Windows & Tabs to Have Ready (Exact Opening Order)
 
-### Exact Terminal Commands
-```powershell
-cd "D:\Documents\TrackGuard AI 2.0"
-# Public repo: https://github.com/SaicharanMaturu/TrackGuard-AI-2.0 (branch: trackguard-2.0)
-docker compose up -d
-docker compose ps
-curl.exe http://localhost:8081/health
-# (At 6:05 in Segment 7)
-pytest -q
-```
+1. **PowerPoint (`TrackGuard_AI_2.0_Intro.pptx`):**
+   - Open [`docs/video_preparation/TrackGuard_AI_2.0_Intro.pptx`](TrackGuard_AI_2.0_Intro.pptx) on Slide 1 in Slideshow / Fullscreen mode (or Presenter View on a second monitor — speaker notes are embedded in both slides!).
+2. **PowerShell Terminal:**
+   - Positioned right under PowerPoint (`Alt+Tab` target #1), working directory `D:\temp` (ready to `mkdir tg2_demo` + `git clone` or check `D:\Documents\TrackGuard AI 2.0` after `pytest`). Keep exact commands in notepad/clipboard or ready to run:
+     ```powershell
+     mkdir D:\temp\tg2_demo -Force | Out-Null; cd D:\temp\tg2_demo
+     git clone -b trackguard-2.0 https://github.com/SaicharanMaturu/TrackGuard-AI-2.0.git repo
+     cd repo
+     docker compose up --build -d
+     docker compose ps
+     curl.exe http://localhost:8081/health
+     ```
+     And for Segment F (`6:40`):
+     ```powershell
+     cd "D:\Documents\TrackGuard AI 2.0"
+     pytest -q
+     ```
+3. **Browser Tabs (`Google Chrome` or `Microsoft Edge`):**
+   - **Tab 1:** `http://localhost:8081` (TrackGuard AI 2.0 dashboard — wait to refresh/load once `docker compose up` succeeds!).
+   - *(Optional Tab 2 if needed)*: `http://localhost:8081/docs` (FastAPI Swagger UI).
+   - Have File Explorer quick-access or upload picker pointed to `D:\Documents\TrackGuard AI 2.0\samples\` containing `mot17_05_moving_8s.mp4` and `invalid_not_a_video.txt`.
+4. **VS Code Workspace (`D:\Documents\TrackGuard AI 2.0`) — Open Exact Tabs Left-to-Right:**
+   1. `frontend/src/App.tsx` (lines `97–179`)
+   2. `frontend/src/components/UploadStudio.tsx` (lines `129–263`, `782–837`)
+   3. `gateway/nginx.conf` (`1–37`)
+   4. `backend/app/main.py` (`43–55`, `85–157`)
+   5. `backend/app/job_manager.py` (`134–243`, `263–282`)
+   6. `trackguard/detector/yolox_onnx.py` (`34–63`, `146–209`)
+   7. `trackguard/tracker/tracker.py` (`113–473`)
+   8. `trackguard/tracker/kalman.py` (`50–151`)
+   9. `trackguard/tracker/cmc.py` (`78–317`)
+   10. `trackguard/tracker/association.py` (`58–345`)
+   11. `trackguard/tracker/track.py` (`88–207`)
+   12. `trackguard/video/processor.py` (`47–96`, `99–306`)
+   13. `experiments/sequence_split.md`
+   14. `README.md` (Rendered Markdown Preview: `Ctrl + Shift + V`, showing official 4-row table, `results/mot17_comparison_chart.png`, FRCNN vs YOLOX tables, and Limitations)
+   15. `evidence/id_switch_summary.md` + `evidence/id_switch_examples/case1_mot17_04_gt85_id19_to_31.png`, `case2_mot17_11_gt14_id10_to_24.png`, `case3_mot17_05_gt36_id22_to_24.png`
+   16. `WORKFLOW_COMPARISON_KEEP_THE_ID_VS_TRACKGUARD.md`
 
-### Timed Spoken Anchors (`Total ~7:10`)
+---
 
-| Time | Screen | Spoken Key Anchors (Do Not Overclaim) |
-|---|---|---|
-| **0:00** | Terminal/UI | **"Hi, I'm Saicharan Maturu — TrackGuard AI 2.0 for RSKD CV-2."** Why moving cameras break pixel overlap + flickering confidences; custom CPU tracker + Docker web app. |
-| **0:35** | PowerShell -> `:8081` | Clone `TrackGuard-AI-2.0` (`-b trackguard-2.0`), run `docker compose up -d`, `ps`, `curl /health` -> `2.0.0`, `Candidate E`, `YOLOX-Nano onnxruntime`, `:8081` (free of `1.0` `:8080`). Browser shows `Connected`. |
-| **1:20** | Upload Studio | Pick `samples/mot17_05_moving_8s.mp4` (`8s, 112f, 14 FPS`), `CMC Enabled`, **`Start Tracking`** -> HTTP `202`, async worker + `500 ms` polling (~3–4s CPU). |
-| **2:40** | Results Stage | Play **Annotated Hero** + **Side-by-Side Sync**; KPIs (FPS, CMC vs fallbacks, P1); Identity Registry **`#1`** & **`#3`** (`F1–F112`), `first_seen`/`last_seen`, Trajectory zoom, MP4/CSV/JSON. |
-| **3:35** | Architecture -> VS Code | `main.py` (`100 MB`/`20s`), `job_manager.py` (2 workers, `job.json`, `50`-job prune), `processor.py` (`YOLOX 0.20`), `kalman.py` (8-D, Joseph, NSA `< 0.50`), `cmc.py` (640px, LK/RANSAC, 7 fallbacks, `0.4px` deadband), `association.py` (`0.65/0.25/0.10`, same-class, Hungarian), `tracker.py` (`A6 0.65`, `72`-D HSV, `4.0s`, `freeze_size`, `P1`, `P4`). |
-| **4:50** | Split, README, IDSW | `dc9bdb3` (`02,05` tune; `04,11` test). **4-row `1.0` FRCNN:** `04` `47.63`; `11` `39.38->40.60`, IDF1 `41.91->41.36` (3D parallax). Compare **`Claude + Keep the ID`** (`keepid`: `5.0s`, `det>=0.95`, regressed static `02`) vs **`Antigravity + TrackGuard AI`** -> integrated into `2.0`. Separate `v2` (`50.92`) / `v2_candidate` (`53.02`) multi-round FRCNN vs `YOLOX` dev `Candidate E` (`30.34->32.99`, `175->144 IDSW`; not run on FRCNN `04/11`). Show `04 GT85`, `11 GT14`, `05 GT36` — total IDSW dropped, all 3 still switch under `v2_video()`. |
-| **5:50** | Chrome -> Terminal | Drop `samples/invalid_not_a_video.txt` -> `Unsupported file type (.txt)` -> `Remove` (note `400`/`413`). Run `pytest -q` (`51 passed`) + `tsc`/Vite/public clone checks. |
-| **6:35** | Bottom `README.md` | Integrated AI workflows (`Claude + Keep the ID` & `Antigravity + TrackGuard AI`), verified via tests/TrackEval. Limits: dark coats, 3D parallax, `>4s` gap, `YOLOX 416` small recall, `dt=1.0` -> future tiny ONNX ReID + timestamp `dt`. |
+## 3. Clean Slide-to-Desktop Transition (`1:28 – 1:32`)
+- Finish speaking the last words of Slide 2 (*"Now let's switch to the live terminal and application"*).
+- Press **`Alt + Tab`** directly from fullscreen PowerPoint to **PowerShell** (do NOT waste time clicking minimize buttons while on camera!).
+- Press `Esc` quietly later only when recording ends.
+
+---
+
+## 4. What to Avoid Showing (Critical Traps)
+- **Never touch or display `D:\Documents\Trackguard AI` (`1.0`)** unless explaining `:8080` vs `:8081` — do not accidentally open `localhost:8080`!
+- **Never claim `D:\Documents\TrackGuard AI 2.0` is a fresh clone** — if you run from an existing folder or cached build layers, say so explicitly and truthfully.
+- **Never present `FRCNN` (`50.92` / `53.02`), `YOLOX-Nano` (`32.99`), and `Claude + Keep the ID` metrics in the same table or imply Candidate E was run on `MOT17-04/11`.**
+- **Never claim `case1..3` (`GT 85`, `GT 14`, `GT 36`) are completely solved** — state clearly that `A6` cut overall ID switches while those 3 specific targets still switch under diagnostic `v2_video()` runs.
+- **Never expose secrets, API keys, personal chats, notification popups, or `node_modules`/`.venv`/dataset bloat folders.**
+
+---
+
+## 5. How to Finish Confidently (`6:55 – 7:20`)
+- Keep eye line/voice calm and steady through Segment G: state the **5 concrete limitations** like a research engineer owning known edge cases (dark clothing HSV collapse, 2D affine 3D parallax, `416x416` night recall, `>4.0 s` deletion, fixed `dt=1.0`), name the **2 sharpest next improvements** (lightweight CPU ONNX ReID on ambiguous crossings + timestamp `dt`), hold cleanly on the bottom of `README.md` or the architecture visual for 1 second after *"Thank you for reviewing TrackGuard AI 2.0."*, then stop recording cleanly (target total `7:15 – 7:30`).
+- Verify audio sync and full readability on the exported `.mp4` playback before uploading as an unlisted public link (no sign-in required).

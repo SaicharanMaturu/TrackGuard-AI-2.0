@@ -130,17 +130,17 @@ export function ProcessingTracker({
           <div className="card-header-row">
             <div>
               <div className="file-row">
-                <h2>Processing Pipeline</h2>
-                <span className="badge badge-neutral mono">Job {job.job_id}</span>
+                <h2 className="card-title">Processing Pipeline</h2>
+                <span className="badge mono">Job {job.job_id}</span>
                 {submittedFilename && (
-                  <span className="badge badge-blue mono">{submittedFilename}</span>
+                  <span className="badge badge-cyan mono">{submittedFilename}</span>
                 )}
                 <span
                   className={`badge ${
                     isFailed
-                      ? "badge-error"
+                      ? "badge-coral"
                       : job.status === "queued"
-                        ? "badge-warning"
+                        ? "badge-amber"
                         : "badge-cyan"
                   }`}
                 >
@@ -164,7 +164,7 @@ export function ProcessingTracker({
                 {job.processed_frames} / {job.total_frames || "?"} frames
               </span>
               {job.created_at && (
-                <span className="processing-elapsed">
+                <span className="file-row" style={{ gap: 5 }}>
                   <ClockIcon size={13} />
                   <span>{elapsedSec.toFixed(1)}s elapsed</span>
                 </span>

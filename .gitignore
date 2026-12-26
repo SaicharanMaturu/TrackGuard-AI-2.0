@@ -46,3 +46,4 @@ results/**/_repro_tmp/
 _repro_tmp/
 results/low_conf_iou_ablation/diagnostics/*.png
 scratch/
+docs/video_recording/

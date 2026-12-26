@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { TrackJobResponse, TrackSummary } from "../types";
-import { trackColor, trackDurationSec } from "../utils/trackUtils";
+import { classColor, classSoftBg, trackColor, trackDurationSec } from "../utils/trackUtils";
+import { VehicleSilhouetteIcon } from "./AutomotiveVisuals";
 import {
   ArrowUpDownIcon,
   CloseIcon,
@@ -349,13 +350,15 @@ export function IdentityRegistry({
                     100
                 );
                 const isSel = selectedTrackId === t.track_id;
-                const color = trackColor(t.track_id);
+                const color = trackColor(t.track_id, t.class_name);
+                const clsCol = classColor(t.class_name);
+                const clsBg = classSoftBg(t.class_name);
                 return (
                   <tr
                     key={t.track_id}
                     tabIndex={0}
                     aria-selected={isSel}
-                    className={isSel ? "selected" : ""}
+                    className={isSel ? "selected-row" : ""}
                     onClick={() => onSelectTrack(t.track_id)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -365,7 +368,7 @@ export function IdentityRegistry({
                     }}
                   >
                     <td>
-                      <span className="file-row" style={{ gap: 7 }}>
+                      <span className="file-row" style={{ gap: 6, flexWrap: "nowrap" }}>
                         <span
                           className="id-swatch"
                           style={{ backgroundColor: color }}
@@ -374,23 +377,31 @@ export function IdentityRegistry({
                       </span>
                     </td>
                     <td>
-                      <span className="badge badge-neutral">
-                        {t.class_name || "target"}
+                      <span
+                        className="badge"
+                        style={{
+                          color: clsCol,
+                          backgroundColor: clsBg,
+                          borderColor: clsCol,
+                        }}
+                      >
+                        <VehicleSilhouetteIcon type={t.class_name || "person"} size={13} />
+                        <span>{t.class_name || "target"}</span>
                       </span>
                     </td>
                     <td className="mono">
-                      F{t.first_seen_frame} ({t.first_seen_sec}s)
+                      F{t.first_seen_frame}·{t.first_seen_sec}s
                     </td>
                     <td className="mono">
-                      F{t.last_seen_frame} ({t.last_seen_sec}s)
+                      F{t.last_seen_frame}·{t.last_seen_sec}s
                     </td>
-                    <td className="mono">{durSec.toFixed(2)}s</td>
+                    <td className="mono">{durSec.toFixed(1)}s</td>
                     <td className="mono">{t.total_hits}</td>
                     <td className="mono">{(t.confidence * 100).toFixed(0)}%</td>
                     <td>
-                      <div className="span-bar-bg">
+                      <div className="span-track">
                         <div
-                          className="span-bar-fill"
+                          className="span-fill"
                           style={{
                             left: `${Math.min(96, leftPct)}%`,
                             width: `${Math.min(100 - leftPct, widthPct)}%`,
